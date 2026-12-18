@@ -1564,10 +1564,7 @@
 
     [data-page="arrangementShift"] .toolbar {
       flex-wrap: wrap;
-      justify-content: flex-start;
     }
-
-    #openArrangementGuide { margin-left: auto; }
 
     #toggleArrangementFullscreen {
       display: inline-grid;
@@ -24033,7 +24030,7 @@
     function renderArrangementResults() {
       const { area, keyword, status, dept, group } = arrangementQuery;
       const selectedGroup = enabledArrangementGroups(area).find(item => item.code === group);
-      const members = new Set(selectedGroup ? attendanceGroupResolvedPeople(selectedGroup).map(person => person.empNo) : []);
+      const members = selectedGroup ? attendanceGroupResolvedPeople(selectedGroup) : new Map();
       arrangementResults.length = 0;
       arrangementEmployees.forEach(person => {
         if (person.divideArea !== area || (group && !members.has(person.empNo))) return;
