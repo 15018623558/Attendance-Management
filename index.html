@@ -3840,11 +3840,6 @@
       font-weight: 600;
     }
 
-    .cycle-template-create .rule-card-head .rule-delete {
-      margin-left: auto;
-      color: #f04f4f;
-    }
-
     .cycle-template-create .rule-grid {
       display: grid;
       grid-template-columns: 58px max-content 190px minmax(0, 1fr) 28px;
@@ -4630,8 +4625,7 @@
     .arrangement-quick-hint,
     .cycle-modal-section-head,
     .cycle-notice-head,
-    .cycle-rule-toolbar,
-    .cycle-batch-setting {
+    .cycle-rule-toolbar {
       display: flex;
       align-items: center;
     }
@@ -4889,7 +4883,9 @@
     }
 
     .cycle-rule-row.weekly {
-      grid-template-columns: 70px 176px minmax(190px, 1fr) minmax(190px, 1fr);
+      grid-template-columns: 64px 160px minmax(150px, .85fr) minmax(180px, 1.15fr);
+      gap: 14px;
+      padding: 9px 16px;
     }
 
     .cycle-rule-row.calendar {
@@ -4974,20 +4970,90 @@
       color: #a2adbb;
     }
 
-    .cycle-batch-setting {
-      flex-wrap: wrap;
+    .cycle-weekly .cycle-rule-toolbar,
+    .cycle-weekly .nonwork-rule-title {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
       gap: 8px;
-      padding: 10px;
-      border-top: 1px solid #edf0f5;
-      background: #fafbfe;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #303846;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 22px;
     }
 
+    .cycle-weekly .cycle-rule-toolbar::before,
+    .cycle-weekly .nonwork-rule-title::before {
+      content: "";
+      width: 3px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--primary);
+    }
+
+    .cycle-weekly .cycle-rule-toolbar strong {
+      color: inherit;
+      font-weight: inherit;
+    }
+
+    .cycle-weekly .cycle-rule-body {
+      margin-top: 12px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .cycle-batch-setting {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 12px 20px;
+      padding: 16px;
+      border-top: 1px solid #e1e8f3;
+      border-radius: 0 0 5px 5px;
+      background: #f4f7fc;
+    }
+
+    .cycle-batch-setting strong {
+      grid-column: 1 / -1;
+      font-weight: 600;
+    }
+
+    .cycle-batch-setting label {
+      min-width: 0;
+    }
+
+    .cycle-batch-setting .ghost {
+      color: var(--primary);
+      border-color: #b7d1ff;
+    }
+
+    .cycle-weekly .nonwork-rule-body {
+      margin-top: 22px;
+      padding: 18px 0 6px;
+      border-top: 1px solid var(--line-strong);
+      align-items: start;
+      gap: 14px 20px;
+    }
+
+    .cycle-weekly .nonwork-rule-field .field-label,
     .cycle-batch-setting .field-label {
-      margin-right: 2px;
+      margin-bottom: 8px;
     }
 
-    .cycle-batch-setting select {
-      width: 180px;
+    @media (max-width: 600px) {
+      .cycle-batch-setting {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 12px;
+      }
+
+      .cycle-batch-setting .ghost {
+        justify-self: end;
+      }
     }
 
     .arrangement-cycle .nonwork-rule-field.is-invalid select {
@@ -6107,6 +6173,28 @@
 
     .attendance-group-confirm .modal-actions button[hidden] {
       display: none;
+    }
+
+    #attendanceGroupConflictModal {
+      padding: 0;
+      border: 0;
+    }
+
+    #attendanceGroupConflictModal::backdrop {
+      background: rgba(18, 30, 47, .42);
+    }
+
+    #attendanceGroupConflictCount {
+      color: var(--danger);
+    }
+
+    .attendance-group-conflict-details {
+      margin-top: 6px;
+      color: var(--primary);
+    }
+
+    #attendanceGroupConflictModal .modal-actions {
+      justify-content: flex-end;
     }
 
     @media (max-width: 720px) {
@@ -8011,10 +8099,6 @@
       font-size: 11px;
     }
 
-    .work-calendar-table .status-tag.draft {
-      border-style: dashed;
-    }
-
     .work-calendar-table .status-tag.off {
       background: #efefed !important;
       color: #5d5d5d !important;
@@ -8742,12 +8826,6 @@
       background: #edf9f0 !important;
       color: #1f7a45 !important;
       font-size: 11px;
-    }
-
-    .work-calendar-table .status-tag.draft {
-      border-color: #b8d0ff;
-      background: #eef4ff !important;
-      color: #176bff !important;
     }
 
     .work-calendar-table .status-tag.off {
@@ -9730,6 +9808,7 @@
       margin-left: auto;
     }
 
+    .cycle-template-create .form-grid select:disabled,
     .work-calendar-config select:disabled {
       border-color: #e6e9ef;
       background: #f7f9fc;
@@ -10034,6 +10113,7 @@
         <div class="menu-item" data-page-tab="myAttendance">我的出勤</div>
         <div class="menu-item" data-page-tab="myMonthlyReport">我的月报</div>
         <div class="menu-group">我的团队</div>
+        <div class="menu-item">团队排班</div>
         <div class="menu-item" data-page-tab="teamAttendance">团队出勤</div>
         <div class="menu-item" data-page-tab="teamMonthlyReport">团队月报</div>
         <div class="menu-group">考勤档案</div>
@@ -12719,21 +12799,21 @@
         </div>
 
         <div class="page-view" data-page="shift">
-          <section class="query-panel" aria-label="班次配置查询条件" id="shiftQuery">
+          <form class="query-panel" aria-label="班次配置查询条件" id="shiftQuery">
             <div class="panel-title">查询条件</div>
             <div class="query-grid shift">
               <label>
                 <span class="field-label">状态</span>
                 <span class="radio-group">
-                  <label><input type="radio" name="shiftStatus" checked>全部</label>
-                  <label><input type="radio" name="shiftStatus">启用</label>
-                  <label><input type="radio" name="shiftStatus">停用</label>
+                  <label><input type="radio" name="shiftStatus" value="" checked>全部</label>
+                  <label><input type="radio" name="shiftStatus" value="启用">启用</label>
+                  <label><input type="radio" name="shiftStatus" value="停用">停用</label>
                 </span>
               </label>
               <label>
                 <span class="field-label">适用组织</span>
-                <select>
-                  <option>请选择</option>
+                <select name="shiftOrg">
+                  <option value="">请选择</option>
                   <option>WX</option>
                   <option>ZT</option>
                   <option>FBU仓储事业部</option>
@@ -12741,8 +12821,8 @@
               </label>
               <label>
                 <span class="field-label">划分区域</span>
-                <select>
-                  <option>请选择</option>
+                <select name="divisionArea">
+                  <option value="">请选择</option>
                   <option>英国区</option>
                   <option>北美区</option>
                   <option>德国区</option>
@@ -12750,12 +12830,12 @@
               </label>
               <label>
                 <span class="field-label">班次名称</span>
-                <input type="text" placeholder="请输入">
+                <input name="shiftName" type="text" placeholder="请输入">
               </label>
               <label>
                 <span class="field-label">班次类型</span>
-                <select>
-                  <option>请选择</option>
+                <select name="shiftType">
+                  <option value="">请选择</option>
                   <option>固定班次</option>
                   <option>灵活班次</option>
                   <option>自由班次</option>
@@ -12764,8 +12844,8 @@
               </label>
               <label>
                 <span class="field-label">班次属性</span>
-                <select>
-                  <option>请选择</option>
+                <select name="shiftAttr">
+                  <option value="">请选择</option>
                   <option>工作日</option>
                   <option>公休日</option>
                   <option>节假日</option>
@@ -12773,26 +12853,34 @@
               </label>
               <label>
                 <span class="field-label">休息类型</span>
-                <select>
-                  <option>请选择</option>
+                <select name="restType">
+                  <option value="">请选择</option>
                   <option>按时间段休息</option>
                   <option>休息按时长休</option>
                 </select>
               </label>
               <label>
+                <span class="field-label">适用区域</span>
+                <select id="shiftQueryArea" name="area"></select>
+              </label>
+              <label>
+                <span class="field-label">适用组织</span>
+                <select id="shiftQueryOrganization" name="organization"></select>
+              </label>
+              <label>
                 <span class="field-label">创建时间</span>
                 <span class="date-range">
-                  <input type="text" placeholder="开始日期">
+                  <input name="createdFrom" type="text" placeholder="开始日期">
                   <span>~</span>
-                  <input type="text" placeholder="结束日期">
+                  <input name="createdTo" type="text" placeholder="结束日期">
                 </span>
               </label>
             </div>
             <div class="query-actions">
-              <button type="button" class="ghost" id="resetShift">⟳ 重置</button>
-              <button type="button" class="primary" id="searchShift">⌕ 查询</button>
+              <button type="reset" class="ghost" id="resetShift">⟳ 重置</button>
+              <button type="submit" class="primary" id="searchShift">⌕ 查询</button>
             </div>
-          </section>
+          </form>
 
           <section class="table-panel" aria-label="班次配置列表" id="shiftList">
             <div class="toolbar">
@@ -13578,7 +13666,6 @@
                 <span class="field-label">状态</span>
                 <span class="attendance-group-status-radio">
                   <label><input type="radio" name="attendanceGroupQueryStatus" value="全部" checked>全部</label>
-                  <label><input type="radio" name="attendanceGroupQueryStatus" value="草稿">草稿</label>
                   <label><input type="radio" name="attendanceGroupQueryStatus" value="启用">启用</label>
                   <label><input type="radio" name="attendanceGroupQueryStatus" value="停用">停用</label>
                 </span>
@@ -13678,7 +13765,6 @@
                   <span class="field-label">状态</span>
                   <span class="attendance-group-status-radio">
                     <label><input type="radio" name="cycleTemplateQueryStatus" value="全部" checked>全部</label>
-                    <label><input type="radio" name="cycleTemplateQueryStatus" value="草稿">草稿</label>
                     <label><input type="radio" name="cycleTemplateQueryStatus" value="启用">启用</label>
                     <label><input type="radio" name="cycleTemplateQueryStatus" value="停用">停用</label>
                   </span>
@@ -13766,8 +13852,7 @@
                 <label>
                   <span class="field-label required">状态</span>
                   <select id="cycleTemplateStatus">
-                    <option>草稿</option>
-                    <option>启用</option>
+                    <option selected>启用</option>
                     <option>停用</option>
                   </select>
                 </label>
@@ -13832,7 +13917,6 @@
                 <span class="field-label">状态</span>
                 <div class="wc-status-radios" role="radiogroup" aria-label="工作日历状态">
                   <label><input type="radio" name="workCalendarQueryStatus" value="全部" checked>全部</label>
-                  <label><input type="radio" name="workCalendarQueryStatus" value="草稿">草稿</label>
                   <label><input type="radio" name="workCalendarQueryStatus" value="启用">启用</label>
                   <label><input type="radio" name="workCalendarQueryStatus" value="停用">停用</label>
                 </div>
@@ -15142,7 +15226,7 @@
           <label>
             <span class="field-label">状态</span>
               <span class="work-calendar-config-status" aria-readonly="true">
-              <span class="status-tag draft" id="workCalendarConfigStatus">草稿</span>
+              <span class="status-tag" id="workCalendarConfigStatus">启用</span>
             </span>
           </label>
           <label class="full">
@@ -15504,7 +15588,7 @@
               </label>
               <label>
                 <span class="field-label">状态</span>
-                <input id="attendanceGroupStatus" class="attendance-group-readonly" type="text" value="草稿" readonly>
+                <input id="attendanceGroupStatus" class="attendance-group-readonly" type="text" value="启用" readonly>
               </label>
               <label class="full">
                 <span class="field-label">描述</span>
@@ -15620,6 +15704,20 @@
       <div class="modal-actions"><button type="button" data-close="groupMembersModal">关闭</button></div>
     </div>
   </div>
+
+  <dialog class="modal attendance-group-confirm" id="attendanceGroupConflictModal" aria-labelledby="attendanceGroupConflictTitle" aria-describedby="attendanceGroupConflictCopy">
+    <div class="attendance-group-confirm-message">
+      <span class="attendance-group-confirm-icon" aria-hidden="true">!</span>
+      <div>
+        <h2 class="attendance-group-confirm-title" id="attendanceGroupConflictTitle">保存失败</h2>
+        <p class="attendance-group-confirm-copy" id="attendanceGroupConflictCopy">有 <strong id="attendanceGroupConflictCount"></strong> 人存在于其他考勤组，请调整人员条件后重新保存。</p>
+        <p class="attendance-group-confirm-copy attendance-group-conflict-details">下载明细</p>
+      </div>
+    </div>
+    <form method="dialog" class="modal-actions">
+      <button type="submit" class="primary">知道了</button>
+    </form>
+  </dialog>
 
   <div class="modal-backdrop" id="attendanceGroupTemplateConfirmModal" role="dialog" aria-modal="true" aria-labelledby="attendanceGroupTemplateConfirmTitle">
     <div class="modal attendance-group-confirm">
@@ -16241,19 +16339,6 @@
         cycleTemplateId: "CT000004"
       },
       {
-        name: "德国仓库质检组",
-        code: "AG00002",
-        area: "德国区",
-        status: "草稿",
-        createdBy: "陈南（zt06293）",
-        createdAt: "2026/09/10 15:30:00",
-        updatedBy: "陈南（zt06293）",
-        updatedAt: "2026/09/10 15:30:00",
-        desc: "德国仓库质检人员。",
-        conditions: [{ type: "划分区域", values: ["德国区"] }, { type: "职位", values: ["Quality Inspector 质检员"] }, { type: "用工形式", values: ["实习"] }],
-        cycleTemplateId: "CT000007"
-      },
-      {
         name: "中国区行政组",
         code: "AG00003",
         area: "中国区",
@@ -16392,19 +16477,6 @@
         updatedBy: "雷佳俊（zt20292）",
         updatedAt: "2026/08/02 09:15:43",
         rules: { type: "按日历循环" }
-      },
-      {
-        id: "CT000006",
-        name: "美东区新员工模板",
-        area: "FBU-美东区",
-        cycleType: "按天循环",
-        note: "待确认班次后启用。",
-        status: "草稿",
-        createdBy: "陈南（zt06293）",
-        createdAt: "2026/09/10 15:30:00",
-        updatedBy: "陈南（zt06293）",
-        updatedAt: "2026/09/10 15:30:00",
-        rules: { type: "按天循环", days: 1 }
       }
     ];
 
@@ -19843,10 +19915,10 @@
     const attendanceGroupConditionTypes = ["划分区域", "部门", "用工形式", "职位"];
     let attendanceGroupMultiPickerDismissBound = false;
 
-    function attendanceGroupStatusClass(status) {
-      if (status === "草稿") return " draft";
-      if (status === "停用") return " off";
-      return "";
+    const defaultSchedulingStatus = "启用";
+
+    function schedulingStatusClass(status) {
+      return status === "停用" ? " off" : "";
     }
 
     function groupDepartments(person) {
@@ -20212,7 +20284,7 @@
       }
       document.getElementById("attendanceGroupName").value = group ? group.name : "";
       areaControl.value = group ? group.area : "德国区";
-      document.getElementById("attendanceGroupStatus").value = group ? group.status : "草稿";
+      document.getElementById("attendanceGroupStatus").value = group ? group.status : defaultSchedulingStatus;
       document.getElementById("attendanceGroupDesc").value = group ? group.desc || "" : "";
       refreshAttendanceGroupCycleTemplates(group ? groupTemplate?.id || group.cycleTemplateId || "" : "");
       attendanceGroupConditionRows = group
@@ -20248,18 +20320,22 @@
       return members;
     }
 
-    function findAttendanceGroupConflict(group, editingIndex) {
+    function findAttendanceGroupConflicts(group, editingIndex) {
       const requestedPeople = attendanceGroupResolvedPeople(group);
+      const conflicts = new Set();
+      let firstGroup = null;
       for (let index = 0; index < attendanceGroupRowsData.length; index += 1) {
         if (index === editingIndex) continue;
         const existing = attendanceGroupRowsData[index];
         if (existing.area !== group.area) continue;
-        const overlap = [...attendanceGroupResolvedPeople(existing).keys()].some((empNo) => requestedPeople.has(empNo));
-        if (overlap) {
-          return `${group.name}、${existing.name}`;
+        for (const empNo of attendanceGroupResolvedPeople(existing).keys()) {
+          if (!requestedPeople.has(empNo)) continue;
+          conflicts.add(empNo);
+          firstGroup ??= existing;
         }
+        if (conflicts.size === requestedPeople.size) break;
       }
-      return "";
+      return { count: conflicts.size, firstGroup };
     }
 
     function nextAttendanceGroupCode() {
@@ -20314,7 +20390,7 @@
       const group = {
         name,
         area,
-        status: attendanceGroupEditingIndex >= 0 ? attendanceGroupRowsData[attendanceGroupEditingIndex].status : "草稿",
+        status: attendanceGroupEditingIndex >= 0 ? attendanceGroupRowsData[attendanceGroupEditingIndex].status : defaultSchedulingStatus,
         desc,
         conditions,
         cycleTemplateId: cycleTemplate.id,
@@ -20322,9 +20398,14 @@
         updatedBy: "陈南（zt06293）",
         updatedAt: now
       };
-      const conflict = findAttendanceGroupConflict(group, attendanceGroupEditingIndex);
-      if (conflict) {
-        showToast(`人员同时匹配以下考勤组：${conflict}，请调整人员条件`);
+      const conflict = findAttendanceGroupConflicts(group, attendanceGroupEditingIndex);
+      if (conflict.count) {
+        if (attendanceGroupEditingIndex < 0) {
+          document.getElementById("attendanceGroupConflictCount").textContent = conflict.count;
+          document.getElementById("attendanceGroupConflictModal").showModal();
+        } else {
+          showToast(`人员同时匹配以下考勤组：${group.name}、${conflict.firstGroup.name}，请调整人员条件`);
+        }
         return null;
       }
       return group;
@@ -20555,7 +20636,7 @@
 
         const statusTd = document.createElement("td");
         const statusTag = document.createElement("span");
-        statusTag.className = `status-tag${attendanceGroupStatusClass(group.status)}`;
+        statusTag.className = `status-tag${schedulingStatusClass(group.status)}`;
         statusTag.textContent = group.status;
         statusTd.appendChild(statusTag);
         tr.appendChild(statusTd);
@@ -20607,12 +20688,6 @@
       weekHolidayRule: "跳过",
       weekHolidayShift: ""
     };
-
-    function cycleTemplateStatusClass(status) {
-      if (status === "草稿") return " draft";
-      if (status === "停用") return " off";
-      return "";
-    }
 
     function cycleTemplateShiftRows() {
       const rows = [
@@ -20795,10 +20870,10 @@
       return `<select data-cycle-template-shift-type="${type}" data-cycle-template-shift-index="${index}" ${attrs || ""}>${cycleTemplateShiftOptions(selected)}</select>`;
     }
 
-    function cycleTemplateDeleteButton(type, index, disabled) {
+    function cycleTemplateDeleteDayButton(index, disabled) {
       return `
         <button type="button" class="icon-action danger rule-delete" title="删除" aria-label="删除"
-          data-cycle-template-delete="${type}" data-cycle-template-index="${index}"${disabled ? " disabled" : ""}>
+          data-cycle-template-delete="day" data-cycle-template-index="${index}"${disabled ? " disabled" : ""}>
           ${schemeActionIcon("delete")}
         </button>
       `;
@@ -20857,7 +20932,7 @@
               ${cycleTemplateRuleKindGroupHtml(rule.kind, `cycleTemplateDayKind${index}`, "day", 'data-cycle-template-kind="day"', index)}
               ${cycleTemplateRuleSelect("day", index, rule.shift)}
               <div class="shift-summary${rule.shift ? "" : " is-empty"}">${cycleTemplateRuleShiftSummaryHtml(rule.shift, true)}</div>
-              ${cycleTemplateDeleteButton("day", index, cycleTemplateDraft.dayRules.length <= 1)}
+              ${cycleTemplateDeleteDayButton(index, cycleTemplateDraft.dayRules.length <= 1)}
             </div>
           </div>
         `).join("");
@@ -20872,10 +20947,7 @@
       } else if (type === "按周循环") {
         const weeks = cycleTemplateDraft.weekRules.map((week, weekIndex) => `
           <div class="rule-card">
-            <div class="rule-card-head">
-              <b>第${weekIndex + 1}周</b>
-              ${cycleTemplateDeleteButton("week", weekIndex, cycleTemplateDraft.weekRules.length <= 1)}
-            </div>
+            ${cycleTemplateDraft.weekRules.length > 1 ? `<div class="rule-card-head"><b>第${weekIndex + 1}周</b></div>` : ""}
             <div class="rule-body">
               ${week.days.map((item, dayIndex) => `
                 <div class="rule-grid weekly">
@@ -20899,9 +20971,8 @@
         container.innerHTML = `
           <div class="rule-toolbar">
             <strong>按周循环规则</strong>
-            <button type="button" class="link" id="addCycleTemplateWeek">＋ 添加周期</button>
           </div>
-          <div class="rule-body">${weeks || '<div class="empty-rule">暂无周期，请添加周期</div>'}</div>
+          <div class="rule-body">${weeks}</div>
           ${cycleTemplateNonworkRulesHtml(type)}
         `;
       } else {
@@ -20945,24 +21016,14 @@
         });
         renderCycleTemplateRuleContent();
       });
-      document.getElementById("addCycleTemplateWeek")?.addEventListener("click", () => {
-        cycleTemplateDraft.weekRules.push(cycleTemplateDefaultWeekRule());
-        renderCycleTemplateRuleContent();
-      });
-
-      document.querySelectorAll("[data-cycle-template-delete]").forEach((button) => {
+      document.querySelectorAll("[data-cycle-template-delete='day']").forEach((button) => {
         button.addEventListener("click", () => {
+          if (cycleTemplateDraft.dayRules.length <= 1) return;
           const index = Number(button.dataset.cycleTemplateIndex);
-          if (button.dataset.cycleTemplateDelete === "day") {
-            if (cycleTemplateDraft.dayRules.length <= 1) return;
-            cycleTemplateDraft.dayRules.splice(index, 1);
-            cycleTemplateDraft.dayRules.forEach((rule, itemIndex) => {
-              rule.day = itemIndex + 1;
-            });
-          } else {
-            if (cycleTemplateDraft.weekRules.length <= 1) return;
-            cycleTemplateDraft.weekRules.splice(index, 1);
-          }
+          cycleTemplateDraft.dayRules.splice(index, 1);
+          cycleTemplateDraft.dayRules.forEach((rule, itemIndex) => {
+            rule.day = itemIndex + 1;
+          });
           renderCycleTemplateRuleContent();
         });
       });
@@ -21101,7 +21162,7 @@
         tr.appendChild(shiftCell(row.note || "--", "template-remark", row.note || "--"));
         const statusTd = document.createElement("td");
         const statusTag = document.createElement("span");
-        statusTag.className = `status-tag${cycleTemplateStatusClass(row.status)}`;
+        statusTag.className = `status-tag${schedulingStatusClass(row.status)}`;
         statusTag.textContent = row.status;
         statusTd.appendChild(statusTag);
         tr.appendChild(statusTd);
@@ -21114,13 +21175,11 @@
         const actions = document.createElement("span");
         actions.className = "row-actions";
         actions.appendChild(holidayIconButton("编辑", "edit", () => openCycleTemplateEditor(actualIndex)));
-        if (row.status !== "草稿") {
-          actions.appendChild(holidayIconButton(
-            row.status === "启用" ? "停用" : "启用",
-            "power",
-            () => requestCycleTemplateStatusChange(actualIndex)
-          ));
-        }
+        actions.appendChild(holidayIconButton(
+          row.status === "启用" ? "停用" : "启用",
+          "power",
+          () => requestCycleTemplateStatusChange(actualIndex)
+        ));
         actionTd.appendChild(actions);
         tr.appendChild(actionTd);
         cycleTemplateTbody.appendChild(tr);
@@ -21164,6 +21223,15 @@
     }
 
     function renderTemplateEditor() {
+      const row = cycleTemplateRowsData[cycleTemplateEditingIndex];
+      const area = document.getElementById("cycleTemplateArea");
+      const status = document.getElementById("cycleTemplateStatus");
+      area.disabled = Boolean(row);
+      status.disabled = Boolean(row);
+      if (row) {
+        area.value = row.area;
+        status.value = row.status;
+      }
       document.querySelectorAll('input[name="cycleTemplateType"]').forEach(input => {
         input.checked = input.value === cycleTemplateDraft.type;
       });
@@ -21184,8 +21252,6 @@
       resetCycleTemplateDraft();
       if (row) {
         document.getElementById("cycleTemplateName").value = row.name;
-        document.getElementById("cycleTemplateArea").value = row.area;
-        document.getElementById("cycleTemplateStatus").value = row.status;
         document.getElementById("cycleTemplateNote").value = row.note || "";
         cycleTemplateDraft.type = row.cycleType;
         cycleTemplateDraft.dayHolidayRule = cycleTemplateHolidayRule(row.rules?.dayHolidayRule);
@@ -21208,16 +21274,17 @@
       } else {
         document.getElementById("cycleTemplateName").value = "";
         document.getElementById("cycleTemplateArea").value = "";
-        document.getElementById("cycleTemplateStatus").value = "草稿";
+        document.getElementById("cycleTemplateStatus").value = defaultSchedulingStatus;
         document.getElementById("cycleTemplateNote").value = "";
       }
       renderTemplateEditor();
     }
 
     function saveCycleTemplate() {
+      const current = cycleTemplateRowsData[cycleTemplateEditingIndex];
       const name = document.getElementById("cycleTemplateName").value.trim();
-      const area = document.getElementById("cycleTemplateArea").value;
-      const status = document.getElementById("cycleTemplateStatus").value;
+      const area = current ? current.area : document.getElementById("cycleTemplateArea").value;
+      const status = current ? current.status : document.getElementById("cycleTemplateStatus").value;
       const note = document.getElementById("cycleTemplateNote").value.trim();
       if (!name) {
         showToast("请输入名称");
@@ -21229,10 +21296,6 @@
       }
       if (cycleTemplateDraft.type === "按天循环" && !cycleTemplateDraft.dayRules.length) {
         showToast("请至少添加1天循环规则");
-        return;
-      }
-      if (cycleTemplateDraft.type === "按周循环" && !cycleTemplateDraft.weekRules.length) {
-        showToast("请至少添加1个循环周期");
         return;
       }
       const dayHolidayRule = cycleTemplateHolidayRule(cycleTemplateDraft.dayHolidayRule);
@@ -21287,12 +21350,6 @@
     }
 
     const workCalendarWeekdayLabels = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
-
-    function workCalendarStatusClass(status) {
-      if (status === "草稿") return " draft";
-      if (status === "停用") return " off";
-      return "";
-    }
 
     function workCalendarDateKey(year, month, day) {
       return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
@@ -21469,7 +21526,7 @@
 
         const statusTd = document.createElement("td");
         const statusTag = document.createElement("span");
-        statusTag.className = `status-tag${workCalendarStatusClass(row.status)}`;
+        statusTag.className = `status-tag${schedulingStatusClass(row.status)}`;
         statusTag.textContent = row.status;
         statusTd.appendChild(statusTag);
         tr.appendChild(statusTd);
@@ -21745,8 +21802,8 @@
       document.getElementById("workCalendarConfigYear").disabled = Boolean(row);
       document.getElementById("workCalendarConfigArea").disabled = Boolean(row);
       const status = document.getElementById("workCalendarConfigStatus");
-      status.textContent = row ? row.status : "草稿";
-      status.className = `status-tag${workCalendarStatusClass(row ? row.status : "草稿")}`;
+      status.textContent = row ? row.status : defaultSchedulingStatus;
+      status.className = `status-tag${schedulingStatusClass(status.textContent)}`;
       document.getElementById("workCalendarConfigHint").textContent = row
         ? "保存后仅更新工作日历名称与备注，原有年度、划分区域、状态及日期属性保持不变。"
         : "保存后将进入工作日历详情，可继续维护 2026 年每日的工作日、公休日与节假日属性。";
@@ -22336,11 +22393,29 @@
       feishuClockUserTotalText.textContent = `共${feishuClockUserTotal}条`;
     }
 
+    let shiftFilters = {};
+
+    function matchesShiftQuery(row) {
+      const { shiftStatus, shiftName, shiftType, shiftAttr, restType, area, organization, createdFrom, createdTo } = shiftFilters;
+      if (shiftStatus && row.status !== shiftStatus) return false;
+      if (shiftFilters.shiftOrg && !splitScopeValues(row.org).includes(shiftFilters.shiftOrg)) return false;
+      if (shiftFilters.divisionArea && !splitScopeValues(row.area).includes(shiftFilters.divisionArea)) return false;
+      if (shiftName && !row.name.includes(shiftName)) return false;
+      if (shiftType && row.type !== shiftType) return false;
+      if (shiftAttr && row.attr !== shiftAttr) return false;
+      if (restType && row.restType !== restType) return false;
+      if (area && !scopeColumnRules(row, ["划分区域"]).some(rule => rule.ranges.includes(area))) return false;
+      if (organization && !scopeColumnRules(row, ["适用组织", "部门"]).some(rule => rule.ranges.includes(organization))) return false;
+      const createdDate = row.createdAt.slice(0, 10);
+      return (!createdFrom || createdDate >= createdFrom) && (!createdTo || createdDate <= createdTo);
+    }
+
     function renderShiftRows() {
       shiftTbody.innerHTML = "";
       shiftRows.forEach((row, index) => {
+        if (!matchesShiftQuery(row)) return;
         const tr = document.createElement("tr");
-        tr.appendChild(shiftCell(index + 1, "center"));
+        tr.appendChild(shiftCell(shiftTbody.rows.length + 1, "center"));
 
         const nameTd = document.createElement("td");
         nameTd.title = row.name;
@@ -22439,7 +22514,7 @@
         tr.appendChild(actionTd);
         shiftTbody.appendChild(tr);
       });
-      shiftTotalText.textContent = `共${shiftRows.length}条`;
+      shiftTotalText.textContent = `共${shiftTbody.rows.length}条`;
     }
 
     function activeRestType() {
@@ -22937,6 +23012,9 @@
       whitelistRuleEditingIndex = index;
       const rule = index >= 0 ? whitelistRules[index] : null;
       document.getElementById("ruleTitle").textContent = rule ? "编辑区域规则" : "新增区域规则";
+      document.querySelectorAll("#ruleModal .modal-tip-note").forEach(note => {
+        note.hidden = !rule;
+      });
       document.getElementById("ruleNameInput").value = rule ? rule.name : "";
       document.getElementById("ruleAreaInput").value = rule ? rule.area : "";
       document.getElementById("ruleWorkdayInput").value = rule ? rule.workday : "中国区工作日7H";
@@ -24643,6 +24721,7 @@
     function arrangementCycleRenderRules() {
       const container = document.getElementById("arrangementCycleRuleContent");
       const type = arrangementCycleDraft?.type || "按天循环";
+      container.classList.toggle("cycle-weekly", type === "按周循环");
       arrangementCycleSyncTypeOptions(type);
       if (type === "按天循环") {
         const rows = arrangementCycleDraft.dayRules.map((rule, index) => `
@@ -24667,7 +24746,7 @@
       } else if (type === "按周循环") {
         const weeks = arrangementCycleDraft.weekRules.map((week, weekIndex) => `
           <div class="cycle-rule-card">
-            <div class="cycle-rule-card-head"><strong>第${weekIndex + 1}周</strong><button type="button" class="icon-action danger" title="删除" data-arr-cycle-week-delete="${weekIndex}"${arrangementCycleDraft.weekRules.length <= 1 ? " disabled" : ""}>×</button></div>
+            ${arrangementCycleDraft.weekRules.length > 1 ? `<div class="cycle-rule-card-head"><strong>第${weekIndex + 1}周</strong></div>` : ""}
             <div>
               ${week.days.map((item, dayIndex) => `
                 <div class="cycle-rule-row weekly">
@@ -24682,15 +24761,21 @@
               `).join("")}
             </div>
             <div class="cycle-batch-setting">
-              <span class="field-label">按周批量设置</span>
-              <span>工作日班次</span><select data-arr-cycle-week-batch="workday-${weekIndex}">${arrangementShiftOptions(week.workdayShift)}</select>
-              <span>公休日班次</span><select data-arr-cycle-week-batch="restday-${weekIndex}">${arrangementShiftOptions(week.restdayShift)}</select>
+              <strong>按周批量设置</strong>
+              <label>
+                <span class="field-label">工作日班次</span>
+                <select data-arr-cycle-week-batch="workday-${weekIndex}">${arrangementShiftOptions(week.workdayShift)}</select>
+              </label>
+              <label>
+                <span class="field-label">公休日班次</span>
+                <select data-arr-cycle-week-batch="restday-${weekIndex}">${arrangementShiftOptions(week.restdayShift)}</select>
+              </label>
               <button type="button" class="ghost" data-arr-cycle-apply-week="${weekIndex}">应用到本周</button>
             </div>
           </div>
         `).join("");
         container.innerHTML = `
-          <div class="cycle-rule-toolbar"><strong>按周循环规则</strong><button type="button" class="link" id="arrangementAddCycleWeek">＋ 添加周期</button></div>
+          <div class="cycle-rule-toolbar"><strong>按周循环规则</strong></div>
           <div class="cycle-rule-body">${weeks}</div>
           ${arrangementCycleNonworkRulesHtml(type)}
         `;
@@ -24725,10 +24810,6 @@
         arrangementCycleDraft.dayRules.push({ day: arrangementCycleDraft.dayRules.length + 1, kind: "工作日", shift: "" });
         arrangementCycleRenderRules();
       });
-      document.getElementById("arrangementAddCycleWeek")?.addEventListener("click", () => {
-        arrangementCycleDraft.weekRules.push(cycleTemplateDefaultWeekRule());
-        arrangementCycleRenderRules();
-      });
       container.querySelectorAll("[data-arr-cycle-day-kind]").forEach((input) => input.addEventListener("change", () => {
         arrangementCycleDraft.dayRules[Number(input.dataset.arrCycleDayKind)].kind = input.value;
         arrangementCycleRenderRules();
@@ -24750,10 +24831,6 @@
       container.querySelectorAll("[data-arr-cycle-week-shift]").forEach((select) => select.addEventListener("change", () => {
         const [weekIndex, dayIndex] = select.dataset.arrCycleWeekShift.split("-").map(Number);
         arrangementCycleDraft.weekRules[weekIndex].days[dayIndex].shift = select.value;
-        arrangementCycleRenderRules();
-      }));
-      container.querySelectorAll("[data-arr-cycle-week-delete]").forEach((button) => button.addEventListener("click", () => {
-        arrangementCycleDraft.weekRules.splice(Number(button.dataset.arrCycleWeekDelete), 1);
         arrangementCycleRenderRules();
       }));
       container.querySelectorAll("[data-arr-cycle-week-batch]").forEach((select) => select.addEventListener("change", () => {
@@ -25400,8 +25477,24 @@
       showToast(`飞书打卡数据同步任务已提交：${targetType}`);
     });
 
-    document.getElementById("searchShift").addEventListener("click", () => showToast("班次查询完成"));
-    document.getElementById("resetShift").addEventListener("click", () => showToast("班次查询条件已重置"));
+    const shiftQuery = document.getElementById("shiftQuery");
+    document.getElementById("shiftQueryArea").innerHTML = document.getElementById("scopeAreaInput").innerHTML;
+    document.getElementById("shiftQueryOrganization").innerHTML = document.getElementById("scopeOrganizationInput").innerHTML;
+    shiftQuery.addEventListener("submit", event => {
+      event.preventDefault();
+      const filters = Object.fromEntries(new FormData(shiftQuery));
+      filters.shiftName = filters.shiftName.trim();
+      filters.createdFrom = filters.createdFrom.trim().replaceAll("-", "/");
+      filters.createdTo = filters.createdTo.trim().replaceAll("-", "/");
+      shiftFilters = filters;
+      renderShiftRows();
+      showToast("班次查询完成");
+    });
+    shiftQuery.addEventListener("reset", () => {
+      shiftFilters = {};
+      renderShiftRows();
+      showToast("班次查询条件已重置");
+    });
     document.getElementById("openShiftCreate").addEventListener("click", showShiftCreate);
     document.getElementById("backShiftList").addEventListener("click", showShiftList);
     document.getElementById("backShiftFromDetail").addEventListener("click", returnToList);
@@ -25975,7 +26068,7 @@
         area,
         year,
         note,
-        status: "草稿",
+        status: defaultSchedulingStatus,
         createdBy: "陈南（zt06293）",
         createdAt: now,
         updatedBy: "陈南（zt06293）",
