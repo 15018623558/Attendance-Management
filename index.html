@@ -1756,17 +1756,52 @@
     }
 
     .holiday-type-page .query-grid {
-      grid-template-columns: minmax(0, 340px) auto;
-      align-items: end;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) max-content;
+      align-items: start;
     }
 
-    .holiday-type-page .query-actions { margin-top: 0; }
+    .holiday-type-page .query-actions {
+      grid-column: 1 / -1;
+      justify-content: flex-end;
+      margin-top: 0;
+    }
+    .holiday-type-status-filter {
+      display: block;
+    }
+    .holiday-type-status-filter .field-label { margin-bottom: 6px; }
+    .holiday-type-status-options {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-height: 32px;
+    }
+    .holiday-type-status-filter label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .holiday-type-status-filter input[type="radio"] {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      accent-color: var(--primary);
+    }
     .holiday-type-page .table-wrap { max-height: max(320px, calc(100vh - 365px)); }
-    .holiday-type-table { min-width: 1160px; }
+    .holiday-type-table { min-width: 1740px; }
     .holiday-type-table th { position: sticky; top: 0; z-index: 2; }
     .holiday-type-table tbody tr:nth-child(odd) { background: #fff; }
     .holiday-type-table tbody tr:hover { background: #f3f8ff; }
     .holiday-type-table td { background: inherit; }
+    .holiday-type-table td.holiday-type-remark {
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .holiday-type-table .status-tag { white-space: nowrap; }
     .holiday-type-table :is(th, td):is(:first-child, :nth-child(2), :last-child) {
       position: sticky;
       z-index: 1;
@@ -1787,10 +1822,16 @@
     .holiday-type-page .pager-link:disabled { color: #bbc3ce; cursor: default; }
     .holiday-type-page .pager-link:enabled:hover { color: var(--primary); background: var(--nav-active); }
     #holidayTypeEmpty { padding: 44px 0; text-align: center; color: var(--muted); }
-    #holidayTypeForm { max-width: 680px; max-height: calc(100vh - 32px); overflow-y: auto; }
+    #holidayTypeForm { max-width: 760px; max-height: calc(100vh - 32px); overflow-y: auto; }
     #holidayTypeForm .modal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #holidayTypeForm .modal-head { font-size: 15px; }
     #holidayTypeForm .modal-actions button { min-width: 76px; }
+    #holidayTypeForm .holiday-type-status-value {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+    #holidayTypeForm textarea { min-height: 96px; }
     :is(.holiday-type-page, #holidayTypeForm) :is(input, select):focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 2px #176bff16;
@@ -1806,6 +1847,7 @@
       .app:has(.holiday-type-page.active) :is(.sidebar, .tabbar, .top-tools .tool-circle) { display: none; }
       .app:has(.holiday-type-page.active) .brand { width: 80px; }
       .holiday-type-page .query-grid { grid-template-columns: minmax(0, 1fr) max-content; }
+      .holiday-type-page .holiday-type-status-filter { grid-column: 1 / -1; grid-row: auto; }
       .holiday-type-page .query-actions button { padding: 0 8px; }
       .holiday-type-table col:nth-child(2) { width: 102px; }
       .holiday-type-table col:last-child { width: 80px; }
@@ -12447,6 +12489,26 @@
                 <span class="field-label">节假日名称</span>
                 <select id="holidayTypeQueryName"><option value="">全部</option></select>
               </label>
+              <label>
+                <span class="field-label">适用地区代码</span>
+                <input id="holidayTypeQueryRegion" type="text" placeholder="请输入">
+              </label>
+              <label>
+                <span class="field-label">细分代码</span>
+                <input id="holidayTypeQuerySubdivision" type="text" placeholder="请输入">
+              </label>
+              <label>
+                <span class="field-label">苹果原名</span>
+                <input id="holidayTypeQueryAppleName" type="text" placeholder="请输入">
+              </label>
+              <div class="holiday-type-status-filter" role="radiogroup" aria-label="状态">
+                <span class="field-label">状态</span>
+                <div class="holiday-type-status-options">
+                  <label><input type="radio" name="holidayTypeStatus" value="">全部</label>
+                  <label><input type="radio" name="holidayTypeStatus" value="启用">启用</label>
+                  <label><input type="radio" name="holidayTypeStatus" value="停用">停用</label>
+                </div>
+              </div>
               <div class="query-actions">
                 <button type="button" class="ghost" id="resetHolidayType">⟳ 重置</button>
                 <button type="submit" class="primary">⌕ 查询</button>
@@ -12462,13 +12524,15 @@
             <div class="table-wrap">
               <table class="holiday-type-table">
                 <colgroup>
-                  <col style="width: 58px"><col width="166"><col style="width: 122px">
-                  <col style="width: 100px"><col style="width: 100px"><col>
-                  <col style="width: 130px"><col style="width: 186px"><col width="100">
+                  <col style="width: 58px"><col style="width: 150px"><col style="width: 124px">
+                  <col style="width: 130px"><col style="width: 110px"><col style="width: 140px">
+                  <col style="width: 150px"><col style="width: 88px"><col style="width: 220px">
+                  <col style="width: 110px"><col style="width: 176px"><col style="width: 142px">
                 </colgroup>
                 <thead><tr>
-                  <th class="center">序号</th><th>节假日名称</th><th>节日编码</th><th>地区代码</th><th>语言</th>
-                  <th>苹果原名</th><th>最近修改人</th><th>最近修改时间</th><th>操作</th>
+                  <th class="center">序号</th><th>节假日名称</th><th>节假日编码</th>
+                  <th>适用地区代码</th><th>细分代码</th><th>苹果通用ID</th><th>苹果原名</th><th>状态</th><th>备注</th>
+                  <th>最近修改人</th><th>最近修改时间</th><th>操作</th>
                 </tr></thead>
                 <tbody id="holidayTypeRows"></tbody>
               </table>
@@ -15386,9 +15450,17 @@
           <label><span class="field-label required">节假日名称</span>
             <select name="holidayName" required aria-describedby="holidayTypeError"><option value="">请选择</option></select>
           </label>
-          <label><span class="field-label">地区代码</span><input type="text" name="region" placeholder="请输入"></label>
-          <label><span class="field-label">语言</span><input type="text" name="language" placeholder="请输入"></label>
+          <label><span class="field-label">节假日编码</span><input type="text" name="code" readonly></label>
+          <label><span class="field-label">适用地区代码</span><input type="text" name="region" placeholder="请输入"></label>
+          <label><span class="field-label">细分代码</span><input type="text" name="subdivision" placeholder="请输入"></label>
+          <label><span class="field-label required">苹果通用ID</span><input type="text" name="appleId" required placeholder="请输入"></label>
           <label><span class="field-label">苹果原名</span><input type="text" name="appleName" placeholder="请输入"></label>
+          <label>
+            <span class="field-label required">状态</span>
+            <span class="holiday-type-status-value"><span class="status-tag" id="holidayTypeStatusValue">启用</span></span>
+            <input type="hidden" name="status" value="启用">
+          </label>
+          <label class="full"><span class="field-label">备注</span><textarea name="remark" maxlength="300" placeholder="请输入"></textarea></label>
         </div>
         <div id="holidayTypeError" role="alert"></div>
       </div>
@@ -15397,6 +15469,22 @@
         <button type="submit" class="primary">保存</button>
       </div>
     </form>
+  </div>
+
+  <div class="modal-backdrop" id="holidayTypeStatusConfirmModal" role="dialog" aria-modal="true" aria-labelledby="holidayTypeStatusConfirmTitle">
+    <div class="modal whitelist-delete-confirm holiday-sync-confirm">
+      <div class="whitelist-confirm-message">
+        <span class="whitelist-confirm-icon" aria-hidden="true">?</span>
+        <div>
+          <h2 class="whitelist-confirm-title" id="holidayTypeStatusConfirmTitle">确认变更状态</h2>
+          <p class="whitelist-confirm-copy" id="holidayTypeStatusConfirmCopy"></p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" data-close="holidayTypeStatusConfirmModal">取消</button>
+        <button type="button" class="primary" id="confirmHolidayTypeStatus">确认</button>
+      </div>
+    </div>
   </div>
 
   <div class="modal-backdrop" id="holidayAddModal" role="dialog" aria-modal="true" aria-labelledby="holidayAddTitle">
@@ -18304,32 +18392,44 @@
 
     function initHolidayTypes() {
       const query = document.getElementById("holidayTypeQueryName");
+      const regionQuery = document.getElementById("holidayTypeQueryRegion");
+      const subdivisionQuery = document.getElementById("holidayTypeQuerySubdivision");
+      const appleNameQuery = document.getElementById("holidayTypeQueryAppleName");
+      const statusFilters = [...document.querySelectorAll('input[name="holidayTypeStatus"]')];
       const tbody = document.getElementById("holidayTypeRows");
       const tableWrap = tbody.closest(".table-wrap");
       const prev = document.getElementById("holidayTypePrev");
       const next = document.getElementById("holidayTypeNext");
       const pageSize = document.getElementById("holidayTypePageSize");
       const form = document.getElementById("holidayTypeForm");
-      const fields = form.querySelectorAll("input, select");
+      const fields = form.querySelectorAll('input:not([type="hidden"]), select, textarea');
       const error = document.getElementById("holidayTypeError");
       let selectedName = "";
+      let selectedStatus = "";
       let page = 1;
       let editing = null;
+      let editorMode = "新增";
+      let pendingStatusRow = null;
+      let pendingStatus = "";
+      let selectedRegion = "";
+      let selectedSubdivision = "";
+      let selectedAppleName = "";
       let serial = 0;
       const nextCode = () => `HD${String(++serial).padStart(5, "0")}`;
+      const nextCodePreview = () => `HD${String(serial + 1).padStart(5, "0")}`;
       const rows = [
-        ["元旦", "CN", "zh-CN", "元旦", "黄东升", "2026/12/25 10:30:22"],
-        ["春节", "CN", "zh-CN", "春节", "陈南", "2026/12/24 16:20:35"],
-        ["清明节", "CN", "zh-CN", "清明节", "陈南", "2026/12/24 15:32:10"],
-        ["劳动节", "CN", "zh-CN", "劳动节", "王云虎", "2026/12/23 11:20:31"],
-        ["端午节", "CN", "zh-CN", "端午节", "黄东升", "2026/12/23 10:15:24"],
-        ["中秋节", "CN", "zh-CN", "中秋节", "黄东升", "2026/12/22 17:13:20"],
-        ["国庆节", "CN", "zh-CN", "国庆节", "陈南", "2026/12/22 14:28:56"],
-        ["元旦", "US", "en-US", "New Year's Day", "王云虎", "2026/12/21 16:20:11"],
-        ["圣诞节", "US", "en-US", "Christmas Day", "黄东升", "2026/12/21 11:36:42"],
-        ["圣诞节", "DE", "de-DE", "Weihnachten", "陈南", "2026/12/20 09:12:30"]
-      ].map(([holidayName, region, language, appleName, updatedBy, updatedAt]) => ({
-        holidayName, code: nextCode(), region, language, appleName, updatedBy, updatedAt
+        ["元旦", "com.apple.calendar.chinese.newyear", "CN", "01", "元旦", "启用", "系统初始化规则", "黄东升", "2026/12/25 10:30:22"],
+        ["春节", "com.apple.calendar.chinese.spring-festival", "CN", "02", "春节", "启用", "中国大陆法定节假日", "陈南", "2026/12/24 16:20:35"],
+        ["清明节", "com.apple.calendar.chinese.qingming", "CN", "03", "清明节", "启用", "中国大陆法定节假日", "陈南", "2026/12/24 15:32:10"],
+        ["劳动节", "com.apple.calendar.chinese.labour-day", "CN", "04", "劳动节", "启用", "中国大陆法定节假日", "王云虎", "2026/12/23 11:20:31"],
+        ["端午节", "com.apple.calendar.chinese.dragon-boat", "CN", "05", "端午节", "启用", "中国大陆法定节假日", "黄东升", "2026/12/23 10:15:24"],
+        ["中秋节", "com.apple.calendar.chinese.mid-autumn", "CN", "06", "中秋节", "启用", "中国大陆法定节假日", "黄东升", "2026/12/22 17:13:20"],
+        ["国庆节", "com.apple.calendar.chinese.national-day", "CN", "07", "国庆节", "启用", "中国大陆法定节假日", "陈南", "2026/12/22 14:28:56"],
+        ["元旦", "com.apple.calendar.us.new-year", "US", "US-01", "New Year's Day", "启用", "美国地区同步规则", "王云虎", "2026/12/21 16:20:11"],
+        ["圣诞节", "com.apple.calendar.us.christmas", "US", "US-25", "Christmas Day", "停用", "历史规则，暂不参与同步", "黄东升", "2026/12/21 11:36:42"],
+        ["圣诞节", "com.apple.calendar.de.christmas", "DE", "DE-25", "Weihnachten", "启用", "德国地区同步规则", "陈南", "2026/12/20 09:12:30"]
+      ].map(([holidayName, appleId, region, subdivision, appleName, status, remark, updatedBy, updatedAt]) => ({
+        holidayName, code: nextCode(), appleId, region, subdivision, appleName, status, remark, updatedBy, updatedAt
       }));
       const names = new Set([
         ...rows.map(row => row.holidayName), "元宵节", "复活节", "复活节星期一", "耶稣受难日",
@@ -18339,9 +18439,18 @@
         query.add(new Option(name, name));
         form.elements.holidayName.add(new Option(name, name));
       }
+      document.querySelector('input[name="holidayTypeStatus"][value=""]').checked = true;
 
       function render(requestedPage = 1) {
-        const result = selectedName ? rows.filter(row => row.holidayName === selectedName) : rows;
+        const includesQuery = (value, keyword) =>
+          !keyword || String(value).toLowerCase().includes(keyword.toLowerCase());
+        const result = rows.filter(row =>
+          (!selectedName || row.holidayName === selectedName) &&
+          includesQuery(row.region, selectedRegion) &&
+          includesQuery(row.subdivision, selectedSubdivision) &&
+          includesQuery(row.appleName, selectedAppleName) &&
+          (!selectedStatus || row.status === selectedStatus)
+        );
         const size = Number(pageSize.value);
         const lastPage = Math.max(1, Math.ceil(result.length / size));
         page = Math.min(requestedPage, lastPage);
@@ -18350,14 +18459,27 @@
         result.slice(start, start + size).forEach((row, index) => {
           const tr = tbody.insertRow();
           tr.append(cell(String(start + index + 1), "center"));
-          for (const value of [row.holidayName, row.code, row.region, row.language, row.appleName, row.updatedBy, row.updatedAt]) {
-            tr.append(cell(value, "", value));
-          }
+          tr.append(cell(row.holidayName, "", row.holidayName));
+          tr.append(cell(row.code, "", row.code));
+          tr.append(cell(row.region, "", row.region));
+          tr.append(cell(row.subdivision, "", row.subdivision));
+          tr.append(cell(row.appleId, "", row.appleId));
+          tr.append(cell(row.appleName, "", row.appleName));
+          const statusTd = document.createElement("td");
+          const statusTag = document.createElement("span");
+          statusTag.className = `status-tag${row.status === "停用" ? " off" : ""}`;
+          statusTag.textContent = row.status;
+          statusTd.appendChild(statusTag);
+          tr.append(statusTd);
+          tr.append(cell(row.remark, "holiday-type-remark", row.remark));
+          tr.append(cell(row.updatedBy, "", row.updatedBy));
+          tr.append(cell(row.updatedAt, "", row.updatedAt));
           const actions = document.createElement("span");
           actions.className = "row-actions";
           actions.append(
             holidayIconButton("编辑", "edit", () => openEditor("编辑", row)),
-            holidayIconButton("复制", "copy", () => openEditor("复制", row))
+            holidayIconButton("复制", "copy", () => openEditor("复制", row)),
+            holidayIconButton(row.status === "启用" ? "停用" : "启用", "power", () => openStatusConfirm(row))
           );
           tr.insertCell().append(actions);
         });
@@ -18371,20 +18493,37 @@
 
       function resetSearch() {
         selectedName = query.value = "";
+        selectedRegion = regionQuery.value = "";
+        selectedSubdivision = subdivisionQuery.value = "";
+        selectedAppleName = appleNameQuery.value = "";
+        selectedStatus = "";
+        document.querySelector('input[name="holidayTypeStatus"][value=""]').checked = true;
         tableWrap.scrollLeft = 0;
         render();
       }
 
-      function setError(message) {
+      function setError(message, target = form.elements.holidayName) {
         error.textContent = message;
-        form.elements.holidayName.setAttribute("aria-invalid", String(!!message));
-        if (message) form.elements.holidayName.focus();
+        form.elements.holidayName.removeAttribute("aria-invalid");
+        form.elements.appleId.removeAttribute("aria-invalid");
+        if (message) {
+          target.setAttribute("aria-invalid", "true");
+          target.focus();
+        }
       }
 
       function openEditor(action, source) {
+        editorMode = action;
         editing = action === "编辑" ? source : null;
         document.getElementById("holidayTypeTitle").textContent = `${action}节日同步规则`;
-        for (const field of fields) field.value = source?.[field.name] ?? "";
+        const status = action === "编辑" ? source.status : "启用";
+        const code = action === "编辑" ? source.code : nextCodePreview();
+        for (const field of fields) {
+          field.value = field.name === "code" ? code : (source?.[field.name] ?? "");
+        }
+        form.elements.status.value = status;
+        document.getElementById("holidayTypeStatusValue").textContent = status;
+        document.getElementById("holidayTypeStatusValue").className = `status-tag${status === "停用" ? " off" : ""}`;
         setError("");
         openModal("holidayTypeModal");
         form.elements.holidayName.focus();
@@ -18398,10 +18537,13 @@
         event.preventDefault();
         const values = {};
         for (const field of fields) values[field.name] = field.value.trim();
-        if (!values.holidayName) return setError("请选择节假日名称");
+        values.status = form.elements.status.value;
+        if (!values.holidayName) return setError("请选择节假日名称", form.elements.holidayName);
+        if (!values.appleId) return setError("请输入苹果通用ID", form.elements.appleId);
         if (rows.some(row => row !== editing && row.holidayName === values.holidayName &&
-            row.region === values.region && row.language === values.language)) {
-          return setError("同一地区、同一语言下的节假日名称不可重复");
+            row.region === values.region && row.subdivision === values.subdivision &&
+            row.appleId === values.appleId)) {
+          return setError("相同节假日、地区、细分代码和苹果通用ID不可重复");
         }
         values.updatedBy = document.getElementById("currentUserName").textContent;
         values.updatedAt = new Date().toLocaleString("zh-CN", {
@@ -18411,7 +18553,7 @@
           Object.assign(editing, values);
           render(page);
         } else {
-          rows.unshift({ ...values, code: nextCode() });
+          rows.unshift({ ...values, code: nextCode(), status: editorMode === "复制" ? "启用" : values.status });
           resetSearch();
         }
         closeModal("holidayTypeModal");
@@ -18421,12 +18563,46 @@
       document.getElementById("holidayTypeQuery").addEventListener("submit", event => {
         event.preventDefault();
         selectedName = query.value;
+        selectedRegion = regionQuery.value.trim();
+        selectedSubdivision = subdivisionQuery.value.trim();
+        selectedAppleName = appleNameQuery.value.trim();
+        selectedStatus = statusFilters.find(input => input.checked)?.value || "";
         render();
       });
       document.getElementById("resetHolidayType").addEventListener("click", resetSearch);
       pageSize.addEventListener("change", () => render());
       prev.addEventListener("click", () => render(page - 1));
       next.addEventListener("click", () => render(page + 1));
+      document.getElementById("confirmHolidayTypeStatus").addEventListener("click", () => {
+        if (!pendingStatusRow) return;
+        pendingStatusRow.status = pendingStatus;
+        pendingStatusRow.updatedBy = document.getElementById("currentUserName").textContent;
+        pendingStatusRow.updatedAt = new Date().toLocaleString("zh-CN", {
+          year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+        });
+        closeModal("holidayTypeStatusConfirmModal");
+        render(page);
+        showToast(`节日同步规则已${pendingStatus}`);
+        pendingStatusRow = null;
+        pendingStatus = "";
+      });
+      function openStatusConfirm(row) {
+        pendingStatusRow = row;
+        pendingStatus = row.status === "启用" ? "停用" : "启用";
+        document.getElementById("holidayTypeStatusConfirmTitle").textContent = `确认${pendingStatus}节日同步规则`;
+        document.getElementById("holidayTypeStatusConfirmCopy").textContent =
+          `确认${pendingStatus}“${row.holidayName}”节日同步规则吗？`;
+        openModal("holidayTypeStatusConfirmModal");
+      }
+      const statusConfirmModal = document.getElementById("holidayTypeStatusConfirmModal");
+      const clearPendingStatus = () => {
+        pendingStatusRow = null;
+        pendingStatus = "";
+      };
+      statusConfirmModal.querySelector('[data-close="holidayTypeStatusConfirmModal"]').addEventListener("click", clearPendingStatus);
+      statusConfirmModal.addEventListener("click", event => {
+        if (event.target === statusConfirmModal) clearPendingStatus();
+      });
       render();
     }
 
@@ -26290,9 +26466,6 @@
       if (changed) window.scrollTo(0, 0);
       syncPageTabs();
       window.clearTimeout(arrangementGuideTimer);
-      if (pageName === "arrangementShift") {
-        arrangementGuideTimer = window.setTimeout(arrangementOpenGuide, 180);
-      }
     }
 
     document.querySelectorAll(".sidebar [data-page-tab], .scenario-card[data-page-tab]").forEach(item => {
